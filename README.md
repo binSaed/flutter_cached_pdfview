@@ -47,7 +47,7 @@
 | Android `compileSdk` | 36 | 35 |
 | iOS | 13 | 11 (12 with Swift Package Manager) |
 
-Dart 2.17 or newer. Your Flutter version and other packages may need more. If your `pubspec.lock` holds an older `flutter_pdfview`, run `flutter pub upgrade flutter_pdfview` to get the newest.
+Dart 2.17 or newer. Your Flutter version and other packages may need more. If your `pubspec.lock` holds an older `flutter_pdfview`, run `flutter pub upgrade flutter_pdfview` to get the newest that fits.
 
 #### iOS
 Opt-in to the embedded views preview by adding a boolean property to the app's `Info.plist` file

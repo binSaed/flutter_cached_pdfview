@@ -12,7 +12,9 @@ This is 0.5.0 and not 0.4.5 because an app locked to an older `flutter_pdfview` 
 | Android `compileSdk` | 36 | 35 |
 | iOS | 13 | 11 (12 with Swift Package Manager) |
 
-With `flutter_pdfview` 1.4.5, links inside a PDF that are not `http` or `https` no longer open by themselves on Android: handle them in `onLinkHandler`. See its [changelog](https://pub.dev/packages/flutter_pdfview/versions/1.4.5/changelog).
+If your `pubspec.lock` holds an older `flutter_pdfview`, run `flutter pub upgrade flutter_pdfview`.
+
+On Android, `flutter_pdfview` 1.4.5 also changes two things. Links inside a PDF that are not `http` or `https` no longer open by themselves: handle them in `onLinkHandler`. The viewer now uses hybrid composition: check layout and gestures if you put it inside a complex widget tree. See its [changelog](https://pub.dev/packages/flutter_pdfview/versions/1.4.5/changelog).
 
 README:
 
