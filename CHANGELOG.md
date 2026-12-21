@@ -4,6 +4,7 @@
 * raise the minimum Dart SDK from 2.12 to 2.17, which `flutter_pdfview` 1.4.3 needs
 * README: add a line about AdTo, a deep link service by the maker of this package, and its `flutter_adto` SDK
 * README: add a line about 16 KB page sizes and fix the `backgroundColor` name in the options table
+* README: the minimum Android version is API 21, as `flutter_pdfview` 1.4.3 requires
 
 ## [0.4.4] - 11/06/2026.
 
