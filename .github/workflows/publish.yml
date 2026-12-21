@@ -28,11 +28,15 @@ jobs:
         run: |
           tag="${GITHUB_REF_NAME#v}"
           pubspec=$(sed -n 's/^version:[[:space:]]*//p' pubspec.yaml)
-          # The first `##` heading must be a release: skipping a badly written
-          # one would compare the tag with an older release.
-          heading=$(awk '/^[[:space:]]*##([^#]|$)/ { print; exit }' CHANGELOG.md)
+          # The CHANGELOG must start with the newest release, after an optional
+          # `# Changelog` title. Searching further down could find an older one.
+          heading=$(awk '
+            /^[[:space:]]*$/ { next }
+            !title && /^# Changelog[[:space:]]*$/ { title = 1; next }
+            { print; exit }
+          ' CHANGELOG.md)
           if [[ ! "$heading" =~ ^'## ['([^]]+)']' ]]; then
-            echo "The first CHANGELOG heading is not '## [x.y.z]': $heading"
+            echo "CHANGELOG.md does not start with '## [x.y.z]': $heading"
             exit 1
           fi
           changelog="${BASH_REMATCH[1]}"
