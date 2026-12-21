@@ -1,10 +1,24 @@
-## [0.4.5] - 21/12/2026.
+## [0.5.0] - 21/12/2026.
 
-* require `flutter_pdfview` 1.4.3 or newer, the first stable version with Android 16 KB page size support. If your app already resolved 1.4.3 or newer, you had that support before; the new minimum makes sure upgrading this package brings it
+* Android: require `flutter_pdfview` 1.4.3 or newer, the first stable version with 16 KB page size support. If your app already used 1.4.3 or newer, you had that support before
 * raise the minimum Dart SDK from 2.12 to 2.17, which `flutter_pdfview` 1.4.3 needs
-* README: add a line about AdTo, a deep link service by the maker of this package, and its `flutter_adto` SDK
-* README: add a line about 16 KB page sizes and fix the `backgroundColor` name in the options table
-* README: the minimum Android version is API 21, as `flutter_pdfview` 1.4.3 requires
+
+This is 0.5.0 and not 0.4.5 because an app locked to an older `flutter_pdfview` gets a newer native viewer. No Dart API of this package changed. Before you upgrade, check that your app meets these:
+
+| | Flutter 3.32 or newer | Older Flutter |
+| :-- | :-: | :-: |
+| `flutter_pdfview` you get | 1.4.5 | 1.4.4 |
+| Android `minSdk` | 21 | 21 |
+| Android `compileSdk` | 36 | 35 |
+| iOS | 13 | 11 (12 with Swift Package Manager) |
+
+With `flutter_pdfview` 1.4.5, links inside a PDF that are not `http` or `https` no longer open by themselves on Android: handle them in `onLinkHandler`. See its [changelog](https://pub.dev/packages/flutter_pdfview/versions/1.4.5/changelog).
+
+README:
+
+* add the requirements table
+* fix the names `backgroundColor` and `onLinkHandler`, the controller's return types and the `onPageChanged` example
+* add a line about AdTo, a deep link service by the maker of this package, and its `flutter_adto` SDK
 
 ## [0.4.4] - 11/06/2026.
 

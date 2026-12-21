@@ -38,14 +38,25 @@
 ---
 ### Setup
 
+#### Requirements
+
+| | Flutter 3.32 or newer | Older Flutter |
+| :-- | :-: | :-: |
+| `flutter_pdfview` you get | 1.4.5 | 1.4.4 |
+| Android `minSdk` | 21 | 21 |
+| Android `compileSdk` | 36 | 35 |
+| iOS | 13 | 11 (12 with Swift Package Manager) |
+
+Dart 2.17 or newer. Your Flutter version and other packages may need more.
+
 #### iOS
 Opt-in to the embedded views preview by adding a boolean property to the app's `Info.plist` file
 with the key `io.flutter.embedded_views_preview` and the value `YES`.
 
 
-iOS (only support> 11.0) you need to add this line in your ios/Podfile 
+Set the iOS version in your ios/Podfile
 
-`platform :ios, '11.0'`
+`platform :ios, '13.0'`
 
 ready-made in the [Example](https://github.com/AbdOoSaed/flutter_cached_pdfview/tree/master/example)
 
@@ -67,7 +78,7 @@ import 'package:flutter_cached_pdfview/flutter_cached_pdfview.dart';
 | onPageChanged         |   ✅    | ✅  |      `null`       |
 | onError               |   ✅    | ✅  |      `null`       |
 | onPageError           |   ✅    | ❌  |      `null`       |
-| onLinkHandle          |   ✅    | ✅  |      `null`       |
+| onLinkHandler         |   ✅    | ✅  |      `null`       |
 | gestureRecognizers    |   ✅    | ✅  |      `null`       |
 | filePath              |   ✅    | ✅  |                   |
 | fitPolicy             |   ✅    | ❌  | `FitPolicy.WIDTH` |
@@ -85,9 +96,9 @@ import 'package:flutter_cached_pdfview/flutter_cached_pdfview.dart';
 
 | Name           |     Description      | Parameters |     Return     |
 | :------------- | :------------------: | :--------: | :------------: |
-| getPageCount   | Get total page count |     -      | `Future<int>`  |
-| getCurrentPage |   Get current page   |     -      | `Future<int>`  |
-| setPage        |    Go to/Set page    | `int page` | `Future<bool>` |
+| getPageCount   | Get total page count |     -      | `Future<int?>` |
+| getCurrentPage |   Get current page   |     -      | `Future<int?>` |
+| setPage        |    Go to/Set page    | `int page` | `Future<bool?>` |
 
 ## [Example](https://github.com/AbdOoSaed/flutter_cached_pdfview/tree/master/example)
 #### from Asset
@@ -104,7 +115,7 @@ import 'package:flutter_cached_pdfview/flutter_cached_pdfview.dart';
         onPageError: (page, error) {
           print('$page: ${error.toString()}');
         },
-        onPageChanged: (int page, int total) {
+        onPageChanged: (int? page, int? total) {
           print('page change: $page/$total');
         },
       ).fromAsset('assets/pdf/file-example.pdf'),
@@ -142,11 +153,11 @@ If you use proguard, you should include this line [ready-made in the [Example](h
 
 [flutter_cache_manager](https://pub.dev/packages/flutter_cache_manager)
 
-### Android (only support >= api 21)
+### Android (API 21 or newer)
 
 [AndroidPdfViewer](https://github.com/barteksc/AndroidPdfViewer)
 
-### iOS (only support> 11.0)
+### iOS (see [Requirements](#requirements))
 
 [PDFKit](https://developer.apple.com/documentation/pdfkit)
 
