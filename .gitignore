@@ -27,6 +27,9 @@
 .flutter-plugins-dependencies
 .packages
 .pub-cache/
+# A package doesn't commit its lock file: `pub get` rewrites it, which leaves
+# the checkout modified.
+pubspec.lock
 .pub/
 build/
 

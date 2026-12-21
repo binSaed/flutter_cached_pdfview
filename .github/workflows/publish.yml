@@ -1,39 +1,52 @@
-#https://birjuvachhani.dev/posts/publish-your-flutter-package-using-github-actions/
-#https://github.com/k-paxian/dart-package-publisher/blob/master/entrypoint.sh
-name: Dart CI
+name: Publish
+
+# Publishes to pub.dev from a version tag, using pub.dev's automated publishing
+# (OIDC, no stored tokens). Set it up once on the package's pub.dev Admin page:
+# Automated publishing, this repository, tag pattern `v{{version}}`, require
+# environment `pub.dev`.
+#
+# To release:
+#   1. In a pull request, set `version:` in pubspec.yaml and add the matching
+#      `## [x.y.z]` heading at the top of CHANGELOG.md.
+#   2. After it is merged and CI is green on master, tag that commit and push:
+#        git tag vx.y.z && git push origin vx.y.z
 
 on:
   push:
-    branches: [ master ]
+    tags: ['v[0-9]+.[0-9]+.[0-9]+*']
+
+permissions:
+  contents: read
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
-
+  check:
+    name: Tag matches the package version
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v1
-      - name: Install Flutter
-        uses: subosito/flutter-action@v1
-        with:
-         flutter-version: '3.7.12'
-      - name: Install dependencies
-        run: flutter pub get
-      - name: Analyze
-        run: flutter analyze
-      - name: Run tests
-        run: flutter test
-      - name: flutter format lib
-        run: flutter format lib/** --set-exit-if-changed
-      - name: Setup Pub Credentials
-        shell: bash
-        env:
-          PUB_DEV_PUBLISH_ACCESS_TOKEN: ${{ secrets.PUB_DEV_PUBLISH_ACCESS_TOKEN }}
-          PUB_DEV_PUBLISH_REFRESH_TOKEN: ${{ secrets.PUB_DEV_PUBLISH_REFRESH_TOKEN }}
-          PUB_DEV_PUBLISH_TOKEN_ENDPOINT: ${{ secrets.PUB_DEV_PUBLISH_TOKEN_ENDPOINT }}
-          PUB_DEV_PUBLISH_EXPIRATION: ${{ secrets.PUB_DEV_PUBLISH_EXPIRATION }}
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Compare tag, pubspec.yaml and CHANGELOG.md
         run: |
-          sh ./pub_login.sh
-      - name: Check Publish Warnings
-        run: flutter pub publish --dry-run
-      - name: Publish Package
-        run: flutter pub publish -f
+          tag="${GITHUB_REF_NAME#v}"
+          pubspec=$(sed -n 's/^version:[[:space:]]*//p' pubspec.yaml)
+          # The CHANGELOG must start with the newest release, after an optional
+          # `# Changelog` title. Searching further down could find an older one.
+          heading=$(awk '
+            /^[[:space:]]*$/ { next }
+            !title && /^# Changelog[[:space:]]*$/ { title = 1; next }
+            { print; exit }
+          ' CHANGELOG.md)
+          if [[ ! "$heading" =~ ^'## ['([^]]+)']' ]]; then
+            echo "CHANGELOG.md does not start with '## [x.y.z]': $heading"
+            exit 1
+          fi
+          changelog="${BASH_REMATCH[1]}"
+          echo "tag=$tag pubspec=$pubspec changelog=$changelog"
+          test "$tag" = "$pubspec" && test "$tag" = "$changelog"
+
+  publish:
+    needs: check
+    permissions:
+      id-token: write # OIDC token for pub.dev; no long-lived secret
+    uses: dart-lang/setup-dart/.github/workflows/publish.yml@6afc89df92d6eb3834022f73cd65adc8cdfcb92d # v1.8.1
+    with:
+      environment: pub.dev
