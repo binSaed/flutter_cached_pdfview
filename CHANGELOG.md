@@ -1,3 +1,26 @@
+## [0.5.0] - 21/12/2026.
+
+* Android: require `flutter_pdfview` 1.4.3 or newer, the first stable version with 16 KB page size support. If your app already used 1.4.3 or newer, you had that support before
+* raise the minimum Dart SDK from 2.12 to 2.17, which `flutter_pdfview` 1.4.3 needs
+
+This is 0.5.0 and not 0.4.5 because an app locked to an older `flutter_pdfview` gets a newer native viewer. This package's own Dart code did not change. Before you upgrade, check that your app meets these:
+
+| | Flutter 3.32 or newer | Older Flutter |
+| :-- | :-: | :-: |
+| Newest `flutter_pdfview` that fits | 1.4.5 | 1.4.4 |
+| Android `minSdk` | 21 | 21 |
+| Android `compileSdk` | 36 | 35 |
+| iOS | 13 | 11 (12 with Swift Package Manager) |
+
+If your `pubspec.lock` holds an older `flutter_pdfview`, run `flutter pub upgrade flutter_pdfview`.
+
+On Android, `flutter_pdfview` 1.4.5 also changes two things. Links inside a PDF that are not `http` or `https` no longer open by themselves: handle them in `onLinkHandler`. The viewer now uses hybrid composition: check layout and gestures if you put it inside a complex widget tree. See its [changelog](https://pub.dev/packages/flutter_pdfview/versions/1.4.5/changelog).
+
+README:
+
+* add the requirements table, and note that `fitPolicy` works on iOS with `flutter_pdfview` 1.4.5
+* fix the names `backgroundColor` and `onLinkHandler`, the controller's return types and the `onPageChanged` example
+
 ## [0.4.4] - 11/06/2026.
 
 * update README
