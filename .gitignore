@@ -27,6 +27,9 @@
 .flutter-plugins-dependencies
 .packages
 .pub-cache/
+# A package doesn't commit its lock file. A tracked one is rewritten by
+# `pub get`, and `pub publish` then fails on the modified file.
+pubspec.lock
 .pub/
 build/
 

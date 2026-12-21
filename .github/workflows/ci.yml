@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  # One pinned toolchain so the formatter and the analyzer agree with local runs.
+  FLUTTER_VERSION: 3.50.3
+
+# Actions are pinned by commit SHA; the comment names the release.
+jobs:
+  check:
+    name: Format, analyze, test, publish dry run
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+      - run: flutter pub get
+      - run: dart format --output=none --set-exit-if-changed lib
+      # Infos don't fail the build: newer Flutter releases add deprecation
+      # notices (material.dart, cupertino.dart).
+      - run: flutter analyze --no-fatal-infos
+      - run: flutter test
+      # Also fails if the steps above changed a tracked file.
+      - run: flutter pub publish --dry-run
