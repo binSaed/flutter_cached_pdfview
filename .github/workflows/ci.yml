@@ -36,5 +36,7 @@ jobs:
       # notices (material.dart, cupertino.dart).
       - run: flutter analyze --no-fatal-infos
       - run: flutter test
-      # Also fails if the steps above changed a tracked file.
+      # The publish run needs a clean checkout: `pub publish` stops when a file
+      # in the package was modified. This catches every tracked file.
+      - run: git diff --exit-code
       - run: flutter pub publish --dry-run

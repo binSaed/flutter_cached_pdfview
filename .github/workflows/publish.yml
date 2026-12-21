@@ -28,7 +28,14 @@ jobs:
         run: |
           tag="${GITHUB_REF_NAME#v}"
           pubspec=$(sed -n 's/^version:[[:space:]]*//p' pubspec.yaml)
-          changelog=$(sed -n 's/^## \[\([^]]*\)\].*/\1/p' CHANGELOG.md | head -n1)
+          # The first `##` heading must be a release: skipping a badly written
+          # one would compare the tag with an older release.
+          heading=$(awk '/^[[:space:]]*##([^#]|$)/ { print; exit }' CHANGELOG.md)
+          if [[ ! "$heading" =~ ^'## ['([^]]+)']' ]]; then
+            echo "The first CHANGELOG heading is not '## [x.y.z]': $heading"
+            exit 1
+          fi
+          changelog="${BASH_REMATCH[1]}"
           echo "tag=$tag pubspec=$pubspec changelog=$changelog"
           test "$tag" = "$pubspec" && test "$tag" = "$changelog"
 
