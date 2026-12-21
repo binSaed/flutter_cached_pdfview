@@ -21,7 +21,7 @@
 
 > 📖 **[Read the case study](https://bnsaed.com/case-studies/flutter-cached-pdfview/)** — how this package is built and maintained — and the **[step-by-step usage guide](https://bnsaed.com/articles/flutter-cached-pdfview-guide/)** by the author.
 
-> **From the maker of this package: [AdTo](https://adto.app/?utm_source=pub.dev&utm_medium=readme&utm_campaign=flutter_cached_pdfview)**, links that open the right screen in your Flutter app, even after a fresh install. Still on Firebase Dynamic Links? They stop working on 11 January 2027. See [flutter_adto](https://pub.dev/packages/flutter_adto).
+> 🔗 **Need deep links in your Flutter app?** I also build [AdTo](https://adto.app/?utm_source=pub.dev&utm_medium=readme&utm_campaign=flutter_cached_pdfview): links that open the right screen, even after a fresh install. It's free under 10K monthly active users, and it replaces Firebase Dynamic Links, which shuts down on 11 January 2027. Try [flutter_adto](https://pub.dev/packages/flutter_adto).
 
 ### Support = [**[ Android ,  IOS  and  _WEB_(soon) ](#video)**];
 
