@@ -42,12 +42,12 @@
 
 | | Flutter 3.32 or newer | Older Flutter |
 | :-- | :-: | :-: |
-| `flutter_pdfview` you get | 1.4.5 | 1.4.4 |
+| Newest `flutter_pdfview` that fits | 1.4.5 | 1.4.4 |
 | Android `minSdk` | 21 | 21 |
 | Android `compileSdk` | 36 | 35 |
 | iOS | 13 | 11 (12 with Swift Package Manager) |
 
-Dart 2.17 or newer. Your Flutter version and other packages may need more.
+Dart 2.17 or newer. Your Flutter version and other packages may need more. If your `pubspec.lock` holds an older `flutter_pdfview`, run `flutter pub upgrade flutter_pdfview` to get the newest.
 
 #### iOS
 Opt-in to the embedded views preview by adding a boolean property to the app's `Info.plist` file
@@ -57,8 +57,6 @@ with the key `io.flutter.embedded_views_preview` and the value `YES`.
 Set the iOS version in your ios/Podfile
 
 `platform :ios, '13.0'`
-
-ready-made in the [Example](https://github.com/AbdOoSaed/flutter_cached_pdfview/tree/master/example)
 
 ### Import it
 
@@ -81,7 +79,7 @@ import 'package:flutter_cached_pdfview/flutter_cached_pdfview.dart';
 | onLinkHandler         |   ✅    | ✅  |      `null`       |
 | gestureRecognizers    |   ✅    | ✅  |      `null`       |
 | filePath              |   ✅    | ✅  |                   |
-| fitPolicy             |   ✅    | ❌  | `FitPolicy.WIDTH` |
+| fitPolicy             |   ✅    | ✅ (`flutter_pdfview` 1.4.5) | `FitPolicy.WIDTH` |
 | enableSwipe           |   ✅    | ✅  |      `true`       |
 | swipeHorizontal       |   ✅    | ✅  |      `false`      |
 | password              |   ✅    | ✅  |      `null`       |
