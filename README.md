@@ -21,6 +21,8 @@
 
 > 📖 **[Read the case study](https://bnsaed.com/case-studies/flutter-cached-pdfview/)** — how this package is built and maintained — and the **[step-by-step usage guide](https://bnsaed.com/articles/flutter-cached-pdfview-guide/)** by the author.
 
+> **From the maker of this package: [AdTo](https://adto.app/?utm_source=pub.dev&utm_medium=readme&utm_campaign=flutter_cached_pdfview)**, links that open the right screen in your Flutter app, even after a fresh install. Still on Firebase Dynamic Links? They stop working on 11 January 2027. See [flutter_adto](https://pub.dev/packages/flutter_adto).
+
 ### Support = [**[ Android ,  IOS  and  _WEB_(soon) ](#video)**];
 
 * Open Pdf From Path(local file)
@@ -31,6 +33,7 @@
 * Double tap for zoom
 * Support password protected pdf
 * Jump to a specific page in the pdf
+* Android 16 KB page size support, from `flutter_pdfview` 1.4.3 and newer
 
 ---
 ### Setup
@@ -76,7 +79,7 @@ import 'package:flutter_cached_pdfview/flutter_cached_pdfview.dart';
 | pageFling             |   ✅    | ✅  |      `true`       |
 | pageSnap              |   ✅    | ❌  |      `true`       |
 | preventLinkNavigation |   ✅    | ✅  |      `false`      |
-| bockgroundColor       |   ✅    | ✅  |      `null`       |
+| backgroundColor       |   ✅    | ✅  |      `null`       |
 
 ## Controller Options
 
