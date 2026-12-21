@@ -18,7 +18,6 @@ README:
 
 * add the requirements table
 * fix the names `backgroundColor` and `onLinkHandler`, the controller's return types and the `onPageChanged` example
-* add a line about AdTo, a deep link service by the maker of this package, and its `flutter_adto` SDK
 
 ## [0.4.4] - 11/06/2026.
 
